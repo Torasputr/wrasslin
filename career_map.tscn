@@ -1,0 +1,199 @@
+[gd_scene load_steps=3 format=3 uid="uid://career_map_singles"]
+
+[ext_resource type="Script" path="res://career_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://career_map_board.gd" id="2_board"]
+
+[node name="CareerMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_map")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07, 0.06, 0.05, 1)
+
+[node name="Wash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.18, 0.12, 0.08, 0.45)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 28
+text = "ACT 1: INDEPENDENT CIRCUIT"
+
+[node name="SubtitleLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 13
+text = "Gyms, High Schools & Armories"
+
+[node name="HudRow" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="CashLabel" type="Label" parent="Margin/VBox/HudRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.95, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "$50"
+
+[node name="HpLabel" type="Label" parent="Margin/VBox/HudRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "HP 40/40"
+
+[node name="AlignLabel" type="Label" parent="Margin/VBox/HudRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+text = "TWEENER (0)"
+
+[node name="RivalryLabel" type="Label" parent="Margin/VBox/HudRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+text = "Rivalry 0%"
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.78, 0.68, 1)
+theme_override_font_sizes/font_size = 14
+text = "Choose a glowing stop on the circuit"
+
+[node name="ClearBanner" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "REGIONAL CHAMPION — ACT 1 CLEARED"
+
+[node name="PathTitle" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 11
+text = "CIRCUIT MAP — click a glowing stop"
+
+[node name="PathScroll" type="ScrollContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 1
+
+[node name="MapBoard" type="Control" parent="Margin/VBox/PathScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1480, 520)
+layout_mode = 2
+script = ExtResource("2_board")
+
+[node name="ActsLocked" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.42, 0.38, 1)
+theme_override_font_sizes/font_size = 11
+text = "ACT 2: TELEVISION CONTENDER — LOCKED    ·    ACT 3: WORLD SUPERSTAR — LOCKED"
+
+[node name="Overlay" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.02, 0.72)
+
+[node name="OverlayCenter" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OverlayPanel" type="PanelContainer" parent="Overlay/OverlayCenter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 360)
+layout_mode = 2
+
+[node name="OverlayMargin" type="MarginContainer" parent="Overlay/OverlayCenter/OverlayPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 16
+
+[node name="OverlayVBox" type="VBoxContainer" parent="Overlay/OverlayCenter/OverlayPanel/OverlayMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="OverlayTitle" type="Label" parent="Overlay/OverlayCenter/OverlayPanel/OverlayMargin/OverlayVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 20
+text = "Node"
+
+[node name="OverlayBody" type="RichTextLabel" parent="Overlay/OverlayCenter/OverlayPanel/OverlayMargin/OverlayVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.9, 0.86, 0.8, 1)
+theme_override_font_sizes/normal_font_size = 14
+text = "Details"
+
+[node name="OverlayActions" type="VBoxContainer" parent="Overlay/OverlayCenter/OverlayPanel/OverlayMargin/OverlayVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6

@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3 uid="uid://wrasslin_main_menu"]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BgDeep" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.05, 0.04, 1)
+
+[node name="BgWash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.22, 0.1, 0.06, 0.45)
+
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.01, 0.01, 0.35)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Brand" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 64
+text = "WRASSLIN'"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.7, 0.58, 1)
+theme_override_font_sizes/font_size = 16
+text = "Pin them. Learn the fundamentals. Climb the circuit."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Center/Column"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="PremadeButton" type="Button" parent="Center/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "PREMADE FIGHT"
+alignment = 1
+
+[node name="PremadeHint" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.5, 0.42, 1)
+theme_override_font_sizes/font_size = 12
+text = "Young Lion fundamentals vs a dojo peer."
+horizontal_alignment = 1
+
+[node name="CareerButton" type="Button" parent="Center/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CAREER MODE"
+alignment = 1
+
+[node name="CareerHint" type="Label" parent="Center/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.5, 0.42, 1)
+theme_override_font_sizes/font_size = 12
+text = "Act 1 Independent Circuit — climb from basics to the regional title."
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="Center/Column"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="QuitButton" type="Button" parent="Center/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "QUIT"
+alignment = 1
+
+[connection signal="pressed" from="Center/Column/PremadeButton" to="." method="_on_premade_pressed"]
+[connection signal="pressed" from="Center/Column/CareerButton" to="." method="_on_career_pressed"]
+[connection signal="pressed" from="Center/Column/QuitButton" to="." method="_on_quit_pressed"]

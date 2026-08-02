@@ -1,0 +1,692 @@
+[gd_scene load_steps=3 format=3 uid="uid://cocvx6mso66rv"]
+
+[ext_resource type="Script" path="res://match.gd" id="1_match"]
+[ext_resource type="Script" path="res://timing_bar.gd" id="2_timing"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_match")
+
+[node name="BgDeep" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.07, 0.06, 1)
+
+[node name="BgWash" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.16, 0.12, 0.09, 0.55)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleBlock" type="VBoxContainer" parent="Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Margin/Layout/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 22
+text = "WRASSLIN'"
+
+[node name="Subtitle" type="Label" parent="Margin/Layout/Header/TitleBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+text = "PIN THEM. WORK THE CROWD."
+
+[node name="HeatBlock" type="PanelContainer" parent="Margin/Layout/Header"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="HeatInner" type="VBoxContainer" parent="Margin/Layout/Header/HeatBlock"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeatHeader" type="HBoxContainer" parent="Margin/Layout/Header/HeatBlock/HeatInner"]
+layout_mode = 2
+
+[node name="HeatTitle" type="Label" parent="Margin/Layout/Header/HeatBlock/HeatInner/HeatHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.83, 0.42, 1)
+theme_override_font_sizes/font_size = 12
+text = "CROWD HEAT"
+
+[node name="HeatLabel" type="Label" parent="Margin/Layout/Header/HeatBlock/HeatInner/HeatHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 12
+text = "0 / 10"
+
+[node name="HeatBar" type="ProgressBar" parent="Margin/Layout/Header/HeatBlock/HeatInner"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 10.0
+show_percentage = false
+
+[node name="HeatMeta" type="Label" parent="Margin/Layout/Header/HeatBlock/HeatInner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.64, 0.55, 1)
+theme_override_font_sizes/font_size = 11
+text = "Sig 5 · Fin 8 · Peak 0"
+
+[node name="TopSplit" type="HBoxContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+theme_override_constants/separation = 8
+
+[node name="OpponentPanel" type="PanelContainer" parent="Margin/Layout/TopSplit"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="OpponentBox" type="VBoxContainer" parent="Margin/Layout/TopSplit/OpponentPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="OppTop" type="HBoxContainer" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OppIdentity" type="VBoxContainer" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="OppRole" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppTop/OppIdentity"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.45, 0.4, 1)
+theme_override_font_sizes/font_size = 11
+text = "OPPONENT"
+
+[node name="OpponentName" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppTop/OppIdentity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 32
+text = "The Jobber"
+
+[node name="DownedLabel" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppTop"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 14
+text = "NEUTRAL"
+vertical_alignment = 1
+
+[node name="OppHpRow" type="VBoxContainer" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="OppHpHeader" type="HBoxContainer" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppHpRow"]
+layout_mode = 2
+
+[node name="OppHpTitle" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppHpRow/OppHpHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "KICKOUT RESISTANCE"
+
+[node name="ResilienceLabel" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppHpRow/OppHpHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "20 / 20"
+
+[node name="OppHpBar" type="ProgressBar" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/OppHpRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+max_value = 20.0
+value = 20.0
+show_percentage = false
+
+[node name="OppMeta" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.62, 0.54, 1)
+theme_override_font_sizes/font_size = 12
+text = "Base kickout 100% · Heat pin bonus −0%"
+
+[node name="IntentPanel" type="PanelContainer" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="IntentLabel" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox/IntentPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.72, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "INTENT: ???"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ResultLabel" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.49, 0.99, 0.6, 1)
+theme_override_font_sizes/font_size = 36
+text = "PINFALL!"
+horizontal_alignment = 1
+
+[node name="RatingLabel" type="Label" parent="Margin/Layout/TopSplit/OpponentPanel/OpponentBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "★★★☆☆  3★"
+horizontal_alignment = 1
+
+[node name="CommentaryPanel" type="PanelContainer" parent="Margin/Layout/TopSplit"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.0
+
+[node name="CommentaryBox" type="VBoxContainer" parent="Margin/Layout/TopSplit/CommentaryPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="CommentaryTitle" type="Label" parent="Margin/Layout/TopSplit/CommentaryPanel/CommentaryBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+text = "COMMENTARY"
+
+[node name="Log" type="RichTextLabel" parent="Margin/Layout/TopSplit/CommentaryPanel/CommentaryBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.9, 0.86, 0.78, 1)
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+scroll_following = true
+fit_content = false
+
+[node name="PlayerPanel" type="PanelContainer" parent="Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+clip_contents = true
+
+[node name="PlayerBox" type="VBoxContainer" parent="Margin/Layout/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlayerTop" type="HBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PlayerIdentity" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="YouRole" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerIdentity"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.72, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "YOU — THE ROOKIE"
+
+[node name="PlayerDownedLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerIdentity"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "NEUTRAL"
+
+[node name="PlayerHpCol" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="PlayerHpHeader" type="HBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerHpCol"]
+layout_mode = 2
+
+[node name="PlayerHpTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerHpCol/PlayerHpHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "YOUR HP"
+
+[node name="PlayerResilienceLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerHpCol/PlayerHpHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 11
+text = "20 / 20"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/PlayerHpCol"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+max_value = 20.0
+value = 20.0
+show_percentage = false
+
+[node name="APCol" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="APTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/APCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "STAMINA"
+horizontal_alignment = 1
+
+[node name="APLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/PlayerTop/APCol"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 18
+text = "◆◆◆"
+horizontal_alignment = 1
+
+[node name="ChainLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.62, 0.54, 1)
+theme_override_font_sizes/font_size = 11
+text = "Setup → Advantage → Impact → Grounded → Pin"
+horizontal_alignment = 1
+
+[node name="CardZones" type="HBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="LeftPiles" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DrawPile" type="PanelContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="DrawPileBox" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DrawPile"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="DrawPileTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DrawPile/DrawPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.78, 0.95, 1)
+theme_override_font_sizes/font_size = 10
+text = "ATK DRAW"
+horizontal_alignment = 1
+
+[node name="DrawPileLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DrawPile/DrawPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="DrawPileHint" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DrawPile/DrawPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "left"
+horizontal_alignment = 1
+
+[node name="DefenseDrawPile" type="PanelContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="DefenseDrawPileBox" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DefenseDrawPile"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="DefenseDrawPileTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DefenseDrawPile/DefenseDrawPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.55, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "DEF DRAW"
+horizontal_alignment = 1
+
+[node name="DefenseDrawPileLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DefenseDrawPile/DefenseDrawPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="DefenseDrawPileHint" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/LeftPiles/DefenseDrawPile/DefenseDrawPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "left"
+horizontal_alignment = 1
+
+[node name="HandWrap" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="HandTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/HandWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "HAND"
+horizontal_alignment = 1
+
+[node name="HandScroll" type="ScrollContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/HandWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 1
+vertical_scroll_mode = 0
+
+[node name="Hand" type="HBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/HandWrap/HandScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="RightPiles" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="DiscardPile" type="PanelContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="DiscardPileBox" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DiscardPile"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="DiscardPileTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DiscardPile/DiscardPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.42, 1)
+theme_override_font_sizes/font_size = 10
+text = "ATK DISCARD"
+horizontal_alignment = 1
+
+[node name="DiscardPileLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DiscardPile/DiscardPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="DiscardTopLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DiscardPile/DiscardPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "empty"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="DefenseDiscardPile" type="PanelContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+
+[node name="DefenseDiscardPileBox" type="VBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DefenseDiscardPile"]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="DefenseDiscardPileTitle" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DefenseDiscardPile/DefenseDiscardPileBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.4, 1)
+theme_override_font_sizes/font_size = 10
+text = "DEF DISCARD"
+horizontal_alignment = 1
+
+[node name="DefenseDiscardPileLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DefenseDiscardPile/DefenseDiscardPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="DefenseDiscardTopLabel" type="Label" parent="Margin/Layout/PlayerPanel/PlayerBox/CardZones/RightPiles/DefenseDiscardPile/DefenseDiscardPileBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.58, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "empty"
+horizontal_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="Buttons" type="HBoxContainer" parent="Margin/Layout/PlayerPanel/PlayerBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PinButton" type="Button" parent="Margin/Layout/PlayerPanel/PlayerBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 36)
+layout_mode = 2
+text = "Pin Attempt (1 AP)"
+
+[node name="EndTurnButton" type="Button" parent="Margin/Layout/PlayerPanel/PlayerBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "END TURN"
+
+[node name="DefenseOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 8
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DefenseDim" type="ColorRect" parent="DefenseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.05, 0.02, 0.02, 0.72)
+
+[node name="DefensePanel" type="PanelContainer" parent="DefenseOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -160.0
+offset_right = 280.0
+offset_bottom = 160.0
+
+[node name="DefenseBox" type="VBoxContainer" parent="DefenseOverlay/DefensePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DefenseTitle" type="Label" parent="DefenseOverlay/DefensePanel/DefenseBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.78, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "INCOMING!"
+horizontal_alignment = 1
+
+[node name="DefenseHint" type="Label" parent="DefenseOverlay/DefensePanel/DefenseBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.68, 0.6, 1)
+theme_override_font_sizes/font_size = 12
+text = "Active Defense — choose a reaction"
+horizontal_alignment = 1
+
+[node name="DefenseButtons" type="VBoxContainer" parent="DefenseOverlay/DefensePanel/DefenseBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PinCountOverlay" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="PinCountOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.02, 0.02, 0.75)
+
+[node name="PinCountLabel" type="Label" parent="PinCountOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.42, 1)
+theme_override_font_sizes/font_size = 72
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimingPanel" type="PanelContainer" parent="PinCountOverlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -220.0
+offset_right = 220.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TimingInner" type="VBoxContainer" parent="PinCountOverlay/TimingPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimingPrompt" type="Label" parent="PinCountOverlay/TimingPanel/TimingInner"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "HIT THE ZONE!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TimingTrack" type="Control" parent="PinCountOverlay/TimingPanel/TimingInner"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+script = ExtResource("2_timing")
+
+[node name="TimingHint" type="Label" parent="PinCountOverlay/TimingPanel/TimingInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.64, 0.55, 1)
+theme_override_font_sizes/font_size = 12
+text = "SPACE / CLICK / HIT!"
+horizontal_alignment = 1
+
+[node name="TimingHitButton" type="Button" parent="PinCountOverlay/TimingPanel/TimingInner"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "HIT!"
